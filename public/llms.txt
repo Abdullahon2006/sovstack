@@ -1,55 +1,106 @@
 # SovStack
 
-> Open-source digital sovereignty stack builder. Replace surveillance platforms and build your independent privacy stack.
+> Open-source digital sovereignty stack builder. Replace surveillance platforms with open-source, end-to-end encrypted, and self-hosted alternatives directly in your browser.
+
+- **Live App**: https://abdullahon2006.github.io/sovstack/
+- **Repository**: https://github.com/Abdullahon2006/sovstack
+- **License**: MIT License (see `LICENSE`)
+- **Privacy**: Zero telemetry, zero cookies, zero external font/tracker requests; all state stays in browser `localStorage` or stateless `#pack=...` URL hashes.
+- **Full Documentation**: https://abdullahon2006.github.io/sovstack/llms-full.txt
+
+## Set Up Locally (AI Agent Instructions)
+
+Follow these steps to clone, verify, and run SovStack locally for the user.
+
+### 1. Check Prerequisites
+- **Git** installed (`git --version`)
+- **Node.js** `^20.19.0` or `>=22.12.0` (`node -v`) — required by Vite 8 (CI runs Node 22)
+- **pnpm** `12+` (`pnpm -v`, declared via `packageManager: pnpm@12.10.1` in `package.json`; `corepack enable` activates pnpm if missing, or use `npm` / `yarn` as fallback)
+
+### 2. Clone & Install
+```bash
+git clone https://github.com/Abdullahon2006/sovstack.git
+cd sovstack
+pnpm install
+```
+
+### 3. Verify Catalog, Types & Production Build
+```bash
+pnpm test:catalog   # verifies 24 core categories, 8 Big Tech profiles, and 29 key alternatives
+pnpm typecheck      # runs tsc --noEmit
+pnpm build          # typechecks and builds static production output to dist/
+```
+Expected verification results:
+- `pnpm test:catalog` exits `0` and prints `Catalog Integrity Check Passed Successfully!`
+- `pnpm typecheck` exits `0` with no errors
+- `pnpm build` exits `0` and emits `dist/index.html` and `dist/assets/`
+
+### 4. Start the Local Dev Server
+```bash
+pnpm dev
+```
+- Serves on `http://localhost:3000` by default (configured in `vite.config.ts`).
+- If port `3000` is already in use, start on another port with `pnpm dev -- --port 3001`.
+- To preview the compiled production bundle instead, run `pnpm preview`.
+
+### 5. Confirm the App Responds
+Verify the running server returns HTTP `200` and serves the SovStack HTML title (`SovStack · Digital Sovereignty Stack Builder`):
+```bash
+curl -s http://localhost:3000/ | grep -o "<title>.*</title>"
+```
+Report the local URL to the user once running.
+
+### 6. Customizing or Contributing Apps
+To add or update services in the catalog:
+1. Edit `src/data/catalog.ts` (and optionally add a branded vector icon entry in `src/lib/iconSvgs.ts`).
+2. Run `pnpm test:catalog && pnpm typecheck` to confirm integrity before committing.
 
 ## Overview
-SovStack is an open-source privacy tool suite that allows users to replace surveillance tech monoliths (Google, Meta, Microsoft, Apple, Amazon, ByteDance, OpenAI) with verified Free and Open Source (FOSS), End-to-End Encrypted (E2EE), and self-hostable alternatives across 24 software categories.
+SovStack is a static React 19 + Vite 8 + Tailwind CSS 4 web application covering **24 categories** and **216 evaluated services** (**86 mainstream apps** and **130 privacy alternatives**), **10 corporate/vendor dossiers**, **5 one-click stack presets**, custom manual tool entries, and a local HTML5 Canvas PNG Card Export Studio (`1:1` 1600×1600, `16:9` 1920×1080, `4:5` 1600×2000 across 5 themes).
 
-- **Website**: https://abdullahon2006.github.io/sovstack
-- **License**: MIT License (Open Source)
-- **Privacy**: Zero cookies, zero remote tracking, zero telemetry.
-- **Full LLM Documentation**: https://abdullahon2006.github.io/sovstack/llms-full.txt
-
-## Key Software Categories & Top Alternatives
-1. **Email**: Replace Gmail/Outlook with Proton Mail, Tuta Mail, mailbox.org, Posteo.
+## Key Software Categories & Top Alternatives (24 Categories)
+1. **Mail**: Replace Gmail/Outlook with Proton Mail, Tuta Mail, mailbox.org, Posteo, SimpleLogin.
 2. **Search**: Replace Google Search/Bing with DuckDuckGo, Brave Search, Kagi, SearXNG, Startpage.
-3. **Web Browser**: Replace Google Chrome/Edge with Firefox, LibreWolf, Mullvad Browser, Brave, Tor Browser.
-4. **Mobile OS**: Replace Google Android/iOS with GrapheneOS, CalyxOS, LineageOS.
-5. **Desktop OS**: Replace Windows/macOS with Debian, Fedora, Arch Linux, Linux Mint, Qubes OS.
+3. **Browser**: Replace Google Chrome/Edge/Safari with Firefox, LibreWolf, Mullvad Browser, Brave, Tor Browser.
+4. **Mobile OS**: Replace Stock Android/iOS with GrapheneOS, CalyxOS, LineageOS.
+5. **Desktop OS**: Replace Windows/macOS with Debian, Fedora, Arch Linux, Linux Mint, Qubes OS, Tails.
 6. **Cloud Storage**: Replace Google Drive/OneDrive/Dropbox with Proton Drive, Nextcloud, Filen.
-7. **Photo Backup**: Replace Google Photos/iCloud Photos with Ente Photos, Immich, Nextcloud Memories.
-8. **Navigation & Maps**: Replace Google Maps/Waze/Apple Maps with Organic Maps, OsmAnd.
-9. **Password Manager**: Replace Google Passwords/Apple Keychain/LastPass with Bitwarden, Vaultwarden, KeePassXC.
-10. **Two-Factor Authentication (2FA)**: Replace Google Authenticator with Aegis Authenticator, 2FAS, Ente Auth.
-11. **Notes & Knowledge Base**: Replace Google Keep/OneNote/Apple Notes with Obsidian, Joplin, Standard Notes.
-12. **Instant Messaging**: Replace WhatsApp/Messenger/iMessage with Signal, SimpleX Chat, Session, Matrix/Element.
-13. **Social Media**: Replace Instagram/Facebook/Twitter/Reddit with Mastodon, Pixelfed, Lemmy, Bluesky.
-14. **Video Streaming**: Replace YouTube with NewPipe, FreeTube, PeerTube, Jellyfin.
-15. **Office Documents**: Replace Google Docs/Microsoft 365 with LibreOffice, CryptPad, OnlyOffice.
-16. **Keyboards**: Replace Gboard/SwiftKey with FUTO Keyboard, HeliBoard, FlorisBoard.
-17. **DNS & Ad Blocking**: Replace Google DNS/ISP DNS with Quad9, NextDNS, Pi-hole, AdGuard Home.
-18. **AI Assistants**: Replace Google Gemini/ChatGPT/Meta AI with local Ollama, Venice AI, DuckDuckGo AI.
-19. **App Stores**: Replace Google Play Store/Apple App Store with F-Droid, Aurora Store, Obtainium.
-20. **Web Analytics**: Replace Google Analytics/Meta Pixel with Plausible Analytics, Umami.
-21. **Smart Home**: Replace Google Home/Amazon Alexa with Home Assistant.
+7. **Photos & Gallery**: Replace Google Photos/Apple Photos with Ente Photos, Immich, Nextcloud Memories.
+8. **Maps & Navigation**: Replace Google Maps/Waze/Apple Maps with Organic Maps, OsmAnd.
+9. **Password Managers**: Replace Google Passwords/Apple Keychain/LastPass with Bitwarden, Vaultwarden, KeePassXC.
+10. **2FA Authenticator**: Replace Google Authenticator with Aegis Authenticator, 2FAS, Ente Auth.
+11. **Notes & Knowledge**: Replace Google Keep/OneNote/Apple Notes with Obsidian, Joplin, Standard Notes.
+12. **Messaging**: Replace WhatsApp/Messenger/iMessage with Signal, SimpleX Chat, Session, Matrix/Element.
+13. **Social & Microblogs**: Replace Instagram/Facebook/X/Reddit with Mastodon, Pixelfed, Lemmy, Bluesky.
+14. **Video & Entertainment**: Replace YouTube/Netflix with NewPipe, FreeTube, PeerTube, Jellyfin.
+15. **Office & Productivity**: Replace Google Docs/Microsoft 365 with LibreOffice, CryptPad, OnlyOffice.
+16. **Virtual Keyboards**: Replace Gboard/SwiftKey with FUTO Keyboard, HeliBoard, FlorisBoard.
+17. **DNS & Content Blocking**: Replace Google DNS/ISP DNS with Quad9, NextDNS, Pi-hole, AdGuard Home.
+18. **AI Assistants & LLMs**: Replace Google Gemini/ChatGPT/Meta AI with Local LLMs (Ollama), Venice AI, DuckDuckGo AI.
+19. **App Stores & Package Managers**: Replace Google Play Store/Apple App Store with F-Droid, Aurora Store, Obtainium.
+20. **Web Analytics & Metrics**: Replace Google Analytics/Meta Pixel with Plausible Analytics, Umami.
+21. **Smart Home & IoT**: Replace Google Home/Amazon Alexa with Home Assistant.
 22. **Remote Desktop**: Replace TeamViewer/AnyDesk with RustDesk.
-23. **Digital Payments**: Replace Google Pay/Apple Pay with Cash, Monero (XMR).
-24. **Virtual Private Networks (VPN)**: Replace commercial logging VPNs with Mullvad VPN, Proton VPN, IVPN, self-hosted WireGuard.
+23. **Payments & Currency**: Replace Google Pay/Apple Pay/PayPal with Physical Cash, Monero (XMR).
+24. **VPN & Encrypted Tunnel**: Replace commercial logging VPNs with Mullvad VPN, Proton VPN, IVPN, self-hosted WireGuard.
 
-## Corporate Surveillance Dossiers
-Detailed dossier profiles on data-harvesting practices:
-- **Alphabet (Google)**: Ad profiling, continuous geolocation tracking, AI training ingestion, cross-service graphing.
-- **Meta (Facebook/Instagram/WhatsApp)**: Shadow profiles, behavioral ad auctions, third-party pixel ingestion.
-- **Microsoft**: Operating system telemetry, Office diagnostics logging, Copilot telemetry.
-- **Apple**: Closed ecosystem lock-in, iCloud server-side key escrow (by default), App Store search ad telemetry.
-- **Amazon**: Alexa ambient audio ingestion, Ring surveillance networks, purchase profiling.
-- **ByteDance**: TikTok biometric keystroke telemetry, in-app browser script injection.
-- **OpenAI**: Prompt retention, behavioral training ingestion, closed model weights.
+## Corporate Surveillance Dossiers (10 Profiles)
+Profiles documenting revenue models, surveillance scope, and regulatory actions in `src/data/dossiers.ts`:
+- **Google (Alphabet)** (`NASDAQ: GOOGL`)
+- **Meta (Facebook)** (`NASDAQ: META`)
+- **Microsoft** (`NASDAQ: MSFT`)
+- **Apple** (`NASDAQ: AAPL`)
+- **Amazon** (`NASDAQ: AMZN`)
+- **ByteDance** (Private)
+- **OpenAI** (Private)
+- **Adobe** (`NASDAQ: ADBE`)
+- **Commercial Data Brokers** (Acxiom / Experian / LexisNexis / LiveRamp)
+- **Other Monoliths**
 
 ## Digital Sovereignty Scoring
-Sovereignty percentage is calculated on a 0-100% scale based on evicted surveillance monopolies and verified architectural trust badges:
-- Base Category Switch: +10 pts
-- Zero-Knowledge Architecture: +3 pts
-- End-to-End Encryption (E2EE): +2 pts
-- Free and Open Source (FOSS): +2 pts
-- Self-Hostable Capability: +2 pts
+Calculated on a 0–100% scale normalized against `CATEGORIES.length * 15` (`src/store/packStore.ts`):
+- Base Category Switch: `+10 pts`
+- Zero-Knowledge: `+3 pts`
+- End-to-End Encryption (E2EE): `+2 pts`
+- Free and Open Source (FOSS): `+2 pts`
+- Self-Hostable: `+2 pts`

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://webreel.dev/schema/v1.json",
+  "outDir": "../.webreel/out",
+  "baseUrl": "http://127.0.0.1:4179",
+  "viewport": { "width": 1440, "height": 900 },
+  "videos": {
+    "screenshots": {
+      "url": "/",
+      "viewport": { "width": 1440, "height": 900 },
+      "fps": 30,
+      "waitFor": "h1",
+      "thumbnail": { "enabled": false },
+      "steps": [
+        { "action": "pause", "ms": 300 },
+        { "action": "select", "selector": "select[aria-label=\"Presets\"]", "value": "degoogle", "delay": 700 },
+        { "action": "screenshot", "output": "../docs/screenshots/builder-populated.png" },
+        { "action": "click", "text": "Export", "delay": 900 },
+        { "action": "wait", "selector": "img[alt=\"Card Preview\"]", "timeout": 5000 },
+        { "action": "pause", "ms": 500 },
+        { "action": "screenshot", "output": "../docs/screenshots/export-studio.png" },
+        { "action": "click", "selector": "[role=\"dialog\"] button", "delay": 400 },
+        { "action": "click", "text": "Big Tech", "delay": 700 },
+        { "action": "wait", "selector": "article", "timeout": 5000 },
+        { "action": "pause", "ms": 300 },
+        { "action": "screenshot", "output": "../docs/screenshots/dossiers.png" },
+        { "action": "click", "text": "Alternatives", "delay": 700 },
+        { "action": "wait", "selector": "select[aria-label=\"Filter by category\"]", "timeout": 5000 },
+        { "action": "pause", "ms": 300 },
+        { "action": "screenshot", "output": "../docs/screenshots/alternatives-directory.png" }
+      ]
+    },
+    "demo": {
+      "url": "/",
+      "viewport": { "width": 1440, "height": 810 },
+      "fps": 30,
+      "quality": 90,
+      "waitFor": "h1",
+      "thumbnail": { "enabled": false },
+      "output": "demo-capture.mp4",
+      "steps": [
+        { "action": "pause", "ms": 400 },
+        { "action": "select", "selector": "select[aria-label=\"Presets\"]", "value": "degoogle", "delay": 900 },
+        { "action": "scroll", "y": 360, "delay": 700 },
+        { "action": "scroll", "y": -360, "delay": 500 },
+        { "action": "click", "text": "Big Tech", "delay": 900 },
+        { "action": "scroll", "y": 240, "delay": 800 },
+        { "action": "click", "text": "Builder", "delay": 500 },
+        { "action": "click", "text": "Export", "delay": 900 },
+        { "action": "wait", "selector": "img[alt=\"Card Preview\"]", "timeout": 5000 },
+        { "action": "pause", "ms": 700 },
+        { "action": "click", "text": "Emerald Forest", "delay": 800 },
+        { "action": "click", "text": "16:9 Banner", "delay": 1000 },
+        { "action": "pause", "ms": 800 }
+      ]
+    }
+  }
+}

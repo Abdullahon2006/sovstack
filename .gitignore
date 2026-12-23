@@ -30,3 +30,11 @@ lerna-debug.log*
 .idea/
 *.log
 
+# Video & browser recording caches / large rendered binaries
+.webreel/
+video/node_modules/
+video/.remotion/
+video/public/
+out/
+
+
